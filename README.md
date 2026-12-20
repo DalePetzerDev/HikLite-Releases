@@ -12,38 +12,49 @@ relay, no background streaming, no analytics.
 - **Latest release:** [github.com/DalePetzerDev/HikLite-Releases/releases/latest](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/HikLite-Releases/releases](https://github.com/DalePetzerDev/HikLite-Releases/releases)
 
-## Current build — v0.1.0
+## Current build — v0.1.1
 
 | | |
 | --- | --- |
-| File | `HikLite-0.1.0.apk` |
-| Size | 4.10 MB (4,303,806 bytes) |
-| SHA-256 | `825E3996A607DB72251F84278F5D057377A3647CD6655FF2FF0681EC08BB744A` |
+| File | `HikLite-0.1.1.apk` |
+| Size | 55.98 MB (58,703,424 bytes) |
+| SHA-256 | `5F2BAE892E9A7E3CF549CCD4EF3FE932AFA1B74B8BC70D64394D75AC0DE788FC` |
 | Package | `com.dale.hiklite` |
-| Version | 0.1.0 (versionCode 2) |
-| Android | 16+ (minSdk 36, targetSdk 36) |
-| Build type | Release-signed, R8-optimized |
+| Version | 0.1.1 (versionCode 3) |
+| Android | 16+ (minSdk 36, targetSdk 36) · arm64-v8a |
+| Build type | Release-signed, R8-optimized, libVLC playback engine |
 | Signing certificate SHA-256 | `17723032be227243099ddf960c41c6fbdfb749133193da8b8f3737bbf539b318` |
+
+### What's new in v0.1.1
+
+- **Live view fixed:** v0.1.0's media engine (ExoPlayer/Media3) rejected Hikvision's SDP with
+  `missing attribute fmtp` because Hikvision main-stream SDPs have no fmtp line and carry the
+  H.264/H.265 parameter sets in-band. The playback engine is now **libVLC 3.7.8**, which
+  plays Hikvision RTSP (H.264/H.265, RTSP over TCP, G.711 audio) out of the box.
+- The APK is now ~56 MB (libVLC's native library) and ships **arm64-v8a only**. The update
+  dialog always shows the download size before installing.
+- Verified on the Android 16 emulator against a local RTSP server: Basic live (H.264), HD
+  live (H.265), playback path, pause tearing down the RTSP session and resume re-opening it.
 
 ### Install
 
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest) on an Android 16+ device.
-2. Download `HikLite-0.1.0.apk` (or the latest version offered).
+2. Download `HikLite-0.1.1.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 4. Enter the DVR's LAN address (e.g. `192.168.0.4`), username and password, tap **Test**, then **Save & start**.
 
 **With adb**
 
 ```powershell
-adb install -r HikLite-0.1.0.apk
+adb install -r HikLite-0.1.1.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\HikLite-0.1.0.apk -Algorithm SHA256
+Get-FileHash .\HikLite-0.1.1.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -64,7 +75,7 @@ release version, even if the app has not been opened since the release went live
 - **Later** hides that version's prompt for the current session only; the next app open asks
   again (always at most one notification per version).
 - **Update now** asks Android once for *Install unknown apps* permission, downloads the APK
-  from GitHub with progress, verifies it, and launches Android's package installer. The
+  from GitHub with progress, verifies it, and launches Android's package installer. The dialog shows the download size first (v0.1.1 is about 56 MB). The
   install runs **in place** and keeps your DVR connection, settings and cached timelines.
 - **Verification before install:** SHA-256 compared with GitHub's asset digest when provided;
   the signing certificate must match the installed app's certificate; the package must be
@@ -121,4 +132,4 @@ DVR credentials are stored only in the app's private storage on the phone.
 | Streams connect but picture is scrambled / undecodable | Stream Encryption is on, or the codec is unsupported — set the sub stream to H.264. |
 | Event list empty on a day with motion | The firmware logs a different event format — run **Settings → Run diagnostics** and check the **Event log** lines. |
 | Playback says 404 at a time | That time is in a recording gap; tap a cyan span on the timeline. |
-| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.0.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
+| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.1.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
