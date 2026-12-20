@@ -17,8 +17,8 @@ relay, no background streaming, no analytics.
 | | |
 | --- | --- |
 | File | `HikLite-0.1.0.apk` |
-| Size | 4.06 MB (4,254,651 bytes) |
-| SHA-256 | `33A31231CC5EFA4F341DDEA587F1B0BC4BC09CF636A3E48EF33499B23795D99E` |
+| Size | 4.10 MB (4,303,806 bytes) |
+| SHA-256 | `825E3996A607DB72251F84278F5D057377A3647CD6655FF2FF0681EC08BB744A` |
 | Package | `com.dale.hiklite` |
 | Version | 0.1.0 (versionCode 2) |
 | Android | 16+ (minSdk 36, targetSdk 36) |
