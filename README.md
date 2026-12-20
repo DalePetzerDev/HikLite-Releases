@@ -12,15 +12,15 @@ relay, no background streaming, no analytics.
 - **Latest release:** [github.com/DalePetzerDev/HikLite-Releases/releases/latest](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/HikLite-Releases/releases](https://github.com/DalePetzerDev/HikLite-Releases/releases)
 
-## Current build — v0.1.1
+## Current build — v0.1.2
 
 | | |
 | --- | --- |
-| File | `HikLite-0.1.1.apk` |
-| Size | 55.98 MB (58,703,424 bytes) |
-| SHA-256 | `5F2BAE892E9A7E3CF549CCD4EF3FE932AFA1B74B8BC70D64394D75AC0DE788FC` |
+| File | `HikLite-0.1.2.apk` |
+| Size | 56.02 MB (58,736,218 bytes) |
+| SHA-256 | `F91994549E33993F33034C4643CBE1367B30B94243045C4B1B1020A18ABF03EF` |
 | Package | `com.dale.hiklite` |
-| Version | 0.1.1 (versionCode 3) |
+| Version | 0.1.2 (versionCode 4) |
 | Android | 16+ (minSdk 36, targetSdk 36) · arm64-v8a |
 | Build type | Release-signed, R8-optimized, libVLC playback engine |
 | Signing certificate SHA-256 | `17723032be227243099ddf960c41c6fbdfb749133193da8b8f3737bbf539b318` |
@@ -36,25 +36,40 @@ relay, no background streaming, no analytics.
 - Verified on the Android 16 emulator against a local RTSP server: Basic live (H.264), HD
   live (H.265), playback path, pause tearing down the RTSP session and resume re-opening it.
 
+### What's new in v0.1.2
+
+- **Camera picture fills its section** (`SURFACE_FILL`): no letterboxing, no square tiles — the
+  video stretches edge-to-edge in the inline 16:9 box, the live wall tiles and full screen.
+- **Full screen:** a button on the camera picture switches live view to landscape immersive full
+  screen with thin overlays (exit, Basic/HD, play/pause); Back leaves full screen first.
+- **Wi-Fi detection fixed:** meteredness and the Wi-Fi / Mobile data label now follow the active
+  network (and the VPN's underlying transport) instead of misreading an idle cellular network as
+  "Mobile data" while on Wi-Fi.
+- **One-tap live wall:** the **View all cameras** button on the home screen opens a 2-column grid
+  of every **online** camera (DVR inputs reporting `NO VIDEO` are excluded) using Basic sub
+  streams. Tap a tile to open that camera full-size. Tiles stop when the app is backgrounded, only
+  visible rows hold streams, the wall shows its own data total, and on mobile data with Data saver
+  on it asks first with a data estimate.
+
 ### Install
 
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest) on an Android 16+ device.
-2. Download `HikLite-0.1.1.apk` (or the latest version offered).
+2. Download `HikLite-0.1.2.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 4. Enter the DVR's LAN address (e.g. `192.168.0.4`), username and password, tap **Test**, then **Save & start**.
 
 **With adb**
 
 ```powershell
-adb install -r HikLite-0.1.1.apk
+adb install -r HikLite-0.1.2.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\HikLite-0.1.1.apk -Algorithm SHA256
+Get-FileHash .\HikLite-0.1.2.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -86,7 +101,10 @@ release version, even if the app has not been opened since the release went live
 ## What the app does
 
 - **Live view** — Basic (DVR sub stream, tiny) by default on mobile data; HD (main stream)
-  on Wi-Fi or after a confirmation showing the data cost.
+  on Wi-Fi or after a confirmation showing the data cost. The picture fills its section and can
+  be switched to landscape full screen.
+- **Live wall** — one tap on **View all cameras** shows every online camera at once in a
+  2-column grid of Basic sub-stream tiles; tap a tile to open that camera.
 - **Playback** — 24-hour timeline per channel and day with recorded spans and a playhead;
   10 s skips, previous/next event, date and channel pickers.
 - **Person / Vehicle / Motion search** — reads the DVR's own motion log (Motion Detection
@@ -132,4 +150,4 @@ DVR credentials are stored only in the app's private storage on the phone.
 | Streams connect but picture is scrambled / undecodable | Stream Encryption is on, or the codec is unsupported — set the sub stream to H.264. |
 | Event list empty on a day with motion | The firmware logs a different event format — run **Settings → Run diagnostics** and check the **Event log** lines. |
 | Playback says 404 at a time | That time is in a recording gap; tap a cyan span on the timeline. |
-| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.1.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
+| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.2.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
