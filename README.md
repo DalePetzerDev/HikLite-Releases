@@ -12,15 +12,15 @@ relay, no background streaming, no analytics.
 - **Latest release:** [github.com/DalePetzerDev/HikLite-Releases/releases/latest](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/HikLite-Releases/releases](https://github.com/DalePetzerDev/HikLite-Releases/releases)
 
-## Current build — v0.1.3
+## Current build — v0.1.4
 
 | | |
 | --- | --- |
-| File | `HikLite-0.1.3.apk` |
-| Size | 56.02 MB (58,736,218 bytes) |
-| SHA-256 | `2FA4CED0C25395B334E2552175497C8306A513E086DFC16BE9E5FF01F0E283F3` |
+| File | `HikLite-0.1.4.apk` |
+| Size | 56.02 MB (58,736,216 bytes) |
+| SHA-256 | `937E5433B3AEFA283D3F9E883382272156A3E3595B135793788DCB5E68AC54A2` |
 | Package | `com.dale.hiklite` |
-| Version | 0.1.3 (versionCode 5) |
+| Version | 0.1.4 (versionCode 6) |
 | Android | 16+ (minSdk 36, targetSdk 36) · arm64-v8a |
 | Build type | Release-signed, R8-optimized, libVLC playback engine |
 | Signing certificate SHA-256 | `17723032be227243099ddf960c41c6fbdfb749133193da8b8f3737bbf539b318` |
@@ -35,6 +35,17 @@ relay, no background streaming, no analytics.
   dialog always shows the download size before installing.
 - Verified on the Android 16 emulator against a local RTSP server: Basic live (H.264), HD
   live (H.265), playback path, pause tearing down the RTSP session and resume re-opening it.
+
+### What's new in v0.1.4
+
+- **Full screen without the pause:** the live screen now uses a single video view that is never
+  detached when toggling full screen, so the stream keeps running (no black screen ending in
+  "Paused" that needed a manual resume). A truly ended stream now says "Stream ended — tap to
+  reconnect".
+- **Instant single-camera start:** the single player now software-decodes like the live-wall
+  tiles (MediaCodec hardware-decoder start-up stalled for seconds on the phone), so opening one
+  camera is as fast as the wall tiles; default frame dropping/skipping restored to avoid latency
+  build-up.
 
 ### What's new in v0.1.3
 
@@ -66,20 +77,20 @@ relay, no background streaming, no analytics.
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest) on an Android 16+ device.
-2. Download `HikLite-0.1.3.apk` (or the latest version offered).
+2. Download `HikLite-0.1.4.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 4. Enter the DVR's LAN address (e.g. `192.168.0.4`), username and password, tap **Test**, then **Save & start**.
 
 **With adb**
 
 ```powershell
-adb install -r HikLite-0.1.3.apk
+adb install -r HikLite-0.1.4.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\HikLite-0.1.3.apk -Algorithm SHA256
+Get-FileHash .\HikLite-0.1.4.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -160,4 +171,4 @@ DVR credentials are stored only in the app's private storage on the phone.
 | Streams connect but picture is scrambled / undecodable | Stream Encryption is on, or the codec is unsupported — set the sub stream to H.264. |
 | Event list empty on a day with motion | The firmware logs a different event format — run **Settings → Run diagnostics** and check the **Event log** lines. |
 | Playback says 404 at a time | That time is in a recording gap; tap a cyan span on the timeline. |
-| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.3.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
+| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.4.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
