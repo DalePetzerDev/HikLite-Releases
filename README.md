@@ -12,15 +12,15 @@ relay, no background streaming, no analytics.
 - **Latest release:** [github.com/DalePetzerDev/HikLite-Releases/releases/latest](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/HikLite-Releases/releases](https://github.com/DalePetzerDev/HikLite-Releases/releases)
 
-## Current build — v0.1.6
+## Current build — v0.1.7
 
 | | |
 | --- | --- |
-| File | `HikLite-0.1.6.apk` |
-| Size | 56.02 MB (58,736,218 bytes) |
-| SHA-256 | `89EC06D624A428E021770D94562B2A633F8C07F7DB2534A12AF5831900EC959A` |
+| File | `HikLite-0.1.7.apk` |
+| Size | 56.03 MB (58,752,607 bytes) |
+| SHA-256 | `AF42DCDC6FD7981F9619F645BDFAB8059D3E4EBC5CE49268A98BF4EC59F68443` |
 | Package | `com.dale.hiklite` |
-| Version | 0.1.6 (versionCode 8) |
+| Version | 0.1.7 (versionCode 9) |
 | Android | 16+ (minSdk 36, targetSdk 36) · arm64-v8a |
 | Build type | Release-signed, R8-optimized, libVLC playback engine |
 | Signing certificate SHA-256 | `17723032be227243099ddf960c41c6fbdfb749133193da8b8f3737bbf539b318` |
@@ -35,6 +35,21 @@ relay, no background streaming, no analytics.
   dialog always shows the download size before installing.
 - Verified on the Android 16 emulator against a local RTSP server: Basic live (H.264), HD
   live (H.265), playback path, pause tearing down the RTSP session and resume re-opening it.
+
+### What's new in v0.1.7
+
+- **Instant live picture while HD starts:** opening a camera in HD now immediately shows the
+  camera's **Basic sub stream as a full-size preview** (a short-lived player using the instant
+  wall-tile recipe) with an "HD starting… Ns" badge, while the HD main stream opens in the
+  background. As soon as the main stream's first frame arrives the preview is released and HD
+  takes over with the LIVE badge. This hides the real DVR's ~10 s main-stream keyframe wait
+  (the DVR only sends a new keyframe every ~10 s; RTSP clients joining mid-GOP stay black until
+  then). If HD has no picture after 30 s the live view falls back to Basic and says so.
+- **"LIVE" now means a picture is on screen:** the player only reports PLAYING on VLC's first
+  video output (`Vout`), not when the RTSP stream merely connects, so the overlay/counter stays
+  up until there is a real picture for Basic opens.
+- **Timing trace updated:** Settings → Diagnostics → "Last stream start (timing)" now
+  starts at the tap and includes the preview milestones and the HD attempt even after a fallback.
 
 ### What's new in v0.1.6
 
@@ -99,20 +114,20 @@ relay, no background streaming, no analytics.
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest) on an Android 16+ device.
-2. Download `HikLite-0.1.6.apk` (or the latest version offered).
+2. Download `HikLite-0.1.7.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 4. Enter the DVR's LAN address (e.g. `192.168.0.4`), username and password, tap **Test**, then **Save & start**.
 
 **With adb**
 
 ```powershell
-adb install -r HikLite-0.1.6.apk
+adb install -r HikLite-0.1.7.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\HikLite-0.1.6.apk -Algorithm SHA256
+Get-FileHash .\HikLite-0.1.7.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -194,4 +209,4 @@ DVR credentials are stored only in the app's private storage on the phone.
 | Streams connect but picture is scrambled / undecodable | Stream Encryption is on, or the codec is unsupported — set the sub stream to H.264. |
 | Event list empty on a day with motion | The firmware logs a different event format — run **Settings → Run diagnostics** and check the **Event log** lines. |
 | Playback says 404 at a time | That time is in a recording gap; tap a cyan span on the timeline. |
-| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.6.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
+| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.7.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
