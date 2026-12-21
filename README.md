@@ -12,15 +12,15 @@ relay, no background streaming, no analytics.
 - **Latest release:** [github.com/DalePetzerDev/HikLite-Releases/releases/latest](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/HikLite-Releases/releases](https://github.com/DalePetzerDev/HikLite-Releases/releases)
 
-## Current build — v0.1.7
+## Current build — v0.2.0
 
 | | |
 | --- | --- |
-| File | `HikLite-0.1.7.apk` |
-| Size | 56.03 MB (58,752,607 bytes) |
-| SHA-256 | `AF42DCDC6FD7981F9619F645BDFAB8059D3E4EBC5CE49268A98BF4EC59F68443` |
+| File | `HikLite-0.2.0.apk` |
+| Size | 56.05 MB (58,769,612 bytes) |
+| SHA-256 | `C6A66FE3E4BC21A41F883EAA630EDD26EB9F4C73AB4B0CD28FF1F9544CFE6E79` |
 | Package | `com.dale.hiklite` |
-| Version | 0.1.7 (versionCode 9) |
+| Version | 0.2.0 (versionCode 10) |
 | Android | 16+ (minSdk 36, targetSdk 36) · arm64-v8a |
 | Build type | Release-signed, R8-optimized, libVLC playback engine |
 | Signing certificate SHA-256 | `17723032be227243099ddf960c41c6fbdfb749133193da8b8f3737bbf539b318` |
@@ -35,6 +35,24 @@ relay, no background streaming, no analytics.
   dialog always shows the download size before installing.
 - Verified on the Android 16 emulator against a local RTSP server: Basic live (H.264), HD
   live (H.265), playback path, pause tearing down the RTSP session and resume re-opening it.
+
+### What's new in v0.2.0
+
+- **Multiple DVRs (recorders):** add as many Hikvision DVRs as you need (Home → **Recorders**
+  → Add recorder, or Settings → Recorders). Give each a name; switch between them with
+  one tap from the switcher chips on Home or from the Recorders list. Every recorder keeps its
+  own channels, cached days/events, data meter and session state. Edit (rename, change address,
+  credentials, channel count) or remove recorders with confirmation. An existing single-DVR
+  install is migrated automatically on first start, keeping its settings and cache.
+- **DVR credentials encrypted at rest:** all recorders (hosts, usernames, passwords) are stored
+  as an AES-256-GCM encrypted blob with a key generated in the **Android Keystore**
+  (non-exportable, hardware-backed where available). Old plaintext preferences are migrated and
+  deleted; cloud backup and device-to-device transfer are disabled explicitly.
+- **Hardened in-app updater:** updates are downloaded only over HTTPS from GitHub hosts, with
+  every redirect hop checked, modern TLS only, no HTTPS→HTTP downgrade, a 300 MB size cap,
+  and the existing SHA-256 + signing-certificate + package/version checks.
+- **Smaller security fixes:** secure `SecureRandom` Digest cnonce, validated DVR hostnames, no
+  credential logging.
 
 ### What's new in v0.1.7
 
@@ -114,20 +132,20 @@ relay, no background streaming, no analytics.
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest) on an Android 16+ device.
-2. Download `HikLite-0.1.7.apk` (or the latest version offered).
+2. Download `HikLite-0.2.0.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 4. Enter the DVR's LAN address (e.g. `192.168.0.4`), username and password, tap **Test**, then **Save & start**.
 
 **With adb**
 
 ```powershell
-adb install -r HikLite-0.1.7.apk
+adb install -r HikLite-0.2.0.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\HikLite-0.1.7.apk -Algorithm SHA256
+Get-FileHash .\HikLite-0.2.0.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -168,6 +186,8 @@ release version, even if the app has not been opened since the release went live
 - **Person / Vehicle / Motion search** — reads the DVR's own motion log (Motion Detection
   2.0 on the DS-7216HGHI-M1), with filter chips, counts and tap-to-play from 3 seconds
   before the event.
+- **Multiple recorders** — several DVRs side by side, each with its own channels, cache and
+  data meter; one-tap switcher on Home; passwords stored encrypted on the phone (Android Keystore).
 - **Data saver** — VPN-aware metered detection; streams stop when the player is left, the app
   is backgrounded, or the screen locks; pause closes the RTSP session (zero bytes); past days
   are cached on the phone; a session data meter is shown on screen.
@@ -175,7 +195,7 @@ release version, even if the app has not been opened since the release went live
   stop/pause, like the wall tiles), a short gap
   before each new session so the DVR releases its stream slot, RTP over TCP, and no automatic
   retry loops.
-- **Diagnostics** — **Settings → Run diagnostics** checks the DVR read-only and shows device
+- **Diagnostics** — **Settings → Run diagnostics** checks the active recorder read-only and shows device
   info, DVR clock, up to 16 channels, main/sub stream codecs and bitrates, today's recording
   spans, and raw event-log samples.
 
@@ -197,7 +217,10 @@ release version, even if the app has not been opened since the release went live
 - `REQUEST_INSTALL_PACKAGES` — used only for the in-place self-update.
 
 No analytics, no ads, no accounts, no Hik-Connect cloud, and no streaming in the background.
-DVR credentials are stored only in the app's private storage on the phone.
+DVR credentials (all recorders) are stored only in the app's private storage, encrypted with an
+Android Keystore AES-256-GCM key; backups and device transfer are disabled. GitHub updates are
+HTTPS-only. Traffic to the DVR itself (ISAPI HTTP Digest + RTSP) is cleartext by Hikvision design
+and is protected by your always-on VPN.
 
 ## Troubleshooting
 
@@ -209,4 +232,4 @@ DVR credentials are stored only in the app's private storage on the phone.
 | Streams connect but picture is scrambled / undecodable | Stream Encryption is on, or the codec is unsupported — set the sub stream to H.264. |
 | Event list empty on a day with motion | The firmware logs a different event format — run **Settings → Run diagnostics** and check the **Event log** lines. |
 | Playback says 404 at a time | That time is in a recording gap; tap a cyan span on the timeline. |
-| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.1.7.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
+| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.2.0.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
