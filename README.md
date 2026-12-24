@@ -12,15 +12,15 @@ relay, no background streaming, no analytics.
 - **Latest release:** [github.com/DalePetzerDev/HikLite-Releases/releases/latest](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/HikLite-Releases/releases](https://github.com/DalePetzerDev/HikLite-Releases/releases)
 
-## Current build — v0.2.0
+## Current build — v0.2.1
 
 | | |
 | --- | --- |
-| File | `HikLite-0.2.0.apk` |
-| Size | 56.05 MB (58,769,612 bytes) |
-| SHA-256 | `C6A66FE3E4BC21A41F883EAA630EDD26EB9F4C73AB4B0CD28FF1F9544CFE6E79` |
+| File | `HikLite-0.2.1.apk` |
+| Size | 56.06 MB (58,786,006 bytes) |
+| SHA-256 | `CD3ACDC58D1C9F3E1F4F61D2FF93E47B50C548C418BCC89F78B14D867D061418` |
 | Package | `com.dale.hiklite` |
-| Version | 0.2.0 (versionCode 10) |
+| Version | 0.2.1 (versionCode 11) |
 | Android | 16+ (minSdk 36, targetSdk 36) · arm64-v8a |
 | Build type | Release-signed, R8-optimized, libVLC playback engine |
 | Signing certificate SHA-256 | `17723032be227243099ddf960c41c6fbdfb749133193da8b8f3737bbf539b318` |
@@ -35,6 +35,26 @@ relay, no background streaming, no analytics.
   dialog always shows the download size before installing.
 - Verified on the Android 16 emulator against a local RTSP server: Basic live (H.264), HD
   live (H.265), playback path, pause tearing down the RTSP session and resume re-opening it.
+
+### What's new in v0.2.1
+
+- **Complete Person / Vehicle / Motion events:** the day's event fetch no longer stops early on
+  Hikvision `logSearch` quirks. It keeps rolling a time cursor across the day until the tail is
+  confirmed empty, handling silent result caps (device answers `OK` after only some entries),
+  the ~2000-entry cap, and firmwares that ignore the result position. Overlapping pages are
+  de-duplicated on metaId + time + localID + additionInformation + channel, so a person and a
+  vehicle logged in the same second both appear.
+- **Broader event formats:** target-specific log types (e.g. `humanStart`/`humanStop`,
+  `vehicleAlarmStart`/`Stop`, `vmdStart`) are recognised and Person/Vehicle classification falls
+  back to the log type when `additionInformation` is empty; more wording is classified
+  (“human body”, “van”, “taxi”, “two-wheeled vehicle”…).
+- **Old cached days refresh once:** days cached by earlier versions keep showing their data but
+  their events are re-fetched on next open with the complete search; a partial fetch is never
+  cached as complete. **Refresh day** still forces a re-fetch.
+- **Better diagnostics:** Settings → Run diagnostics now reports the actual Event search
+  result (events by Person/Vehicle/Motion, log entries read, passes and requests), the counts
+  of each log `metaId` type, and raw samples with channel, type, localID, time and
+  additionInformation — useful if your firmware uses a format not covered yet.
 
 ### What's new in v0.2.0
 
@@ -132,20 +152,20 @@ relay, no background streaming, no analytics.
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest) on an Android 16+ device.
-2. Download `HikLite-0.2.0.apk` (or the latest version offered).
+2. Download `HikLite-0.2.1.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 4. Enter the DVR's LAN address (e.g. `192.168.0.4`), username and password, tap **Test**, then **Save & start**.
 
 **With adb**
 
 ```powershell
-adb install -r HikLite-0.2.0.apk
+adb install -r HikLite-0.2.1.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\HikLite-0.2.0.apk -Algorithm SHA256
+Get-FileHash .\HikLite-0.2.1.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -232,4 +252,4 @@ and is protected by your always-on VPN.
 | Streams connect but picture is scrambled / undecodable | Stream Encryption is on, or the codec is unsupported — set the sub stream to H.264. |
 | Event list empty on a day with motion | The firmware logs a different event format — run **Settings → Run diagnostics** and check the **Event log** lines. |
 | Playback says 404 at a time | That time is in a recording gap; tap a cyan span on the timeline. |
-| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.2.0.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
+| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.2.1.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
