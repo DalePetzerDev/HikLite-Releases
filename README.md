@@ -12,15 +12,15 @@ relay, no background streaming, no analytics.
 - **Latest release:** [github.com/DalePetzerDev/HikLite-Releases/releases/latest](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest)
 - **All releases:** [github.com/DalePetzerDev/HikLite-Releases/releases](https://github.com/DalePetzerDev/HikLite-Releases/releases)
 
-## Current build — v0.2.3
+## Current build — v0.2.4
 
 | | |
 | --- | --- |
-| File | `HikLite-0.2.3.apk` |
-| Size | 56.06 MB (58,785,998 bytes) |
-| SHA-256 | `F17F5F1439D31161A25F93E00214E8B3D5301CC23176D17BF83ACF8F2A8C96EE` |
+| File | `HikLite-0.2.4.apk` |
+| Size | 56.06 MB (58,785,994 bytes) |
+| SHA-256 | `CF3E0548AFDDD4C36F4694E554D78E144DF67298EF86BB50CDCC559594AA6B25` |
 | Package | `com.dale.hiklite` |
-| Version | 0.2.3 (versionCode 13) |
+| Version | 0.2.4 (versionCode 14) |
 | Android | 16+ (minSdk 36, targetSdk 36) · arm64-v8a |
 | Build type | Release-signed, R8-optimized, libVLC playback engine |
 | Signing certificate SHA-256 | `17723032be227243099ddf960c41c6fbdfb749133193da8b8f3737bbf539b318` |
@@ -35,6 +35,22 @@ relay, no background streaming, no analytics.
   dialog always shows the download size before installing.
 - Verified on the Android 16 emulator against a local RTSP server: Basic live (H.264), HD
   live (H.265), playback path, pause tearing down the RTSP session and resume re-opening it.
+
+### What's new in v0.2.4
+
+- **Events recognised on real-firmware log IDs:** Hikvision recorders log events like
+  `log.hikvision.com/Alarm/motionStart/13` (channel appended to the type, often with an empty
+  `localID`). v0.2.1–v0.2.3 only inspected the last path segment (the channel number), so a
+  day that read thousands of log entries produced **zero** events. The parser now reads the full
+  metaId path and takes the channel from the Local ID segment when needed.
+- **Alarm-only log search:** events are fetched with `log.std-cgi.com/Alarm` (with automatic
+  fallback to the full domain), leaving out the huge volume of operation/exception/info logs;
+  request budget raised to 400 (~16,000 entries) / 80 passes.
+- **Today scans the latest 2 hours first**, then the rest of the day, so recent events show
+  immediately on very busy days.
+- **Diagnostics:** Log types are grouped by normalised type and raw `sample` lines (channel,
+  full metaId, localID, time, additionInformation) are always shown.
+- Event cache version 3: days cached by earlier versions re-fetch their events automatically.
 
 ### What's new in v0.2.3
 
@@ -177,20 +193,20 @@ relay, no background streaming, no analytics.
 **On a phone**
 
 1. Open the [latest release page](https://github.com/DalePetzerDev/HikLite-Releases/releases/latest) on an Android 16+ device.
-2. Download `HikLite-0.2.3.apk` (or the latest version offered).
+2. Download `HikLite-0.2.4.apk` (or the latest version offered).
 3. Allow installation from that source when Android asks, then open the app.
 4. Enter the DVR's LAN address (e.g. `192.168.0.4`), username and password, tap **Test**, then **Save & start**.
 
 **With adb**
 
 ```powershell
-adb install -r HikLite-0.2.3.apk
+adb install -r HikLite-0.2.4.apk
 ```
 
 Verify the download:
 
 ```powershell
-Get-FileHash .\HikLite-0.2.3.apk -Algorithm SHA256
+Get-FileHash .\HikLite-0.2.4.apk -Algorithm SHA256
 ```
 
 The hash should match the SHA-256 above.
@@ -277,4 +293,4 @@ and is protected by your always-on VPN.
 | Streams connect but picture is scrambled / undecodable | Stream Encryption is on, or the codec is unsupported — set the sub stream to H.264. |
 | Event list empty on a day with motion | The firmware logs a different event format — run **Settings → Run diagnostics** and check the **Event log** lines. |
 | Playback says 404 at a time | That time is in a recording gap; tap a cyan span on the timeline. |
-| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.2.3.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
+| Browser-downloaded APK blocked by Play Protect | Install with `adb install -r HikLite-0.2.4.apk`, or temporarily turn off Play Protect scanning, install, then turn it back on. |
